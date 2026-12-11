@@ -52,6 +52,30 @@ pipeline {
                 sh 'docker images springboot-demo'
             }
         }
+		
+		stage('Deploy') {
+			steps {
+				echo 'Deploying Spring Boot application...'
+
+				sh '''
+					docker rm -f springboot-app || true
+
+					docker run -d \
+						--name springboot-app \
+						-p 8081:8080 \
+						springboot-demo:1.0
+				'''
+			}
+		}
+		stage('Verify Deployment') {
+			steps {
+				sh '''
+					sleep 10
+					curl -f http://docker:8081/hello
+				'''
+			}
+		}
+
     }
 
     post {
