@@ -17,33 +17,36 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building Spring Boot application'
                 sh 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running unit tests'
                 sh 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging application'
                 sh 'mvn package -DskipTests'
+            }
+        }
+
+        stage('Verify JAR') {
+            steps {
+                sh 'ls -lh target/*.jar'
             }
         }
     }
 
     post {
         success {
-            echo 'Build completed successfully!'
+            echo 'CI Pipeline completed successfully!'
         }
 
         failure {
-            echo 'Build failed. Check console output.'
+            echo 'CI Pipeline failed!'
         }
     }
 }
