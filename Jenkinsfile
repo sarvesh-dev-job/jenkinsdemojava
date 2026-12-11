@@ -38,15 +38,29 @@ pipeline {
                 sh 'ls -lh target/*.jar'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker build -t springboot-demo:1.0 .'
+            }
+        }
+
+        stage('Verify Docker Image') {
+            steps {
+                echo 'Checking Docker image...'
+                sh 'docker images springboot-demo'
+            }
+        }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'CI/CD Pipeline completed successfully!'
         }
 
         failure {
-            echo 'CI Pipeline failed!'
+            echo 'CI/CD Pipeline failed!'
         }
     }
 }
